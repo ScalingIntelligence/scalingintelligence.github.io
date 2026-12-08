@@ -31,7 +31,7 @@ materials:
 
 ## **Human Brains Versus LLMs**
 
-<img src="https://i.imgur.com/7nSamtD.png" alt="Image 1" style="width: 100%; height: auto;">
+<img src="{{ '/imgs/blog/cats/sparse-neural-activity.webp' | relative_url }}" alt="A small subset of neurons and their connections are highlighted in a brain-shaped network." width="3540" height="1844" style="width: 100%; height: auto;">
 
 The human brain operates with remarkable energy efficiency, despite its complexity. Usually, a human brain activates only a sparse array of neurons at any given moment. Do state-of-the-art large language models (LLMs) behave similarly? Until recently, the answer was no: they typically exhibit over 99% non-zero activations during inference. However, our recent research unveils a surprising observation: LLMs activations are intrinsically sparse.
 
@@ -41,7 +41,7 @@ In our work, we introduce CATS, a simple post-training technique that achieves 5
 
 The choice of activation function is crucial in neural networks and determines when a neuron should activate in response to incoming signals. Activation functions inject indispensable non-linearities to the model; without them, a neural network is equivalent to linear regression.
 
-<img src="https://i.imgur.com/TH24Kua.png" alt="Image 2" style="width: 100%; height: auto;">
+<img src="{{ '/imgs/blog/cats/relu-network.webp' | relative_url }}" alt="A ReLU network with active neurons in blue and inactive neurons in gray." width="3540" height="2424" style="width: 100%; height: auto;">
 
 The ReLU activation function is popular for its simplicity and effectiveness. It operates on a clear principle: positive inputs are unaltered, while negatives are zeroed out. This creates a sparse network in which a majority of neurons lie dormant and drastically reduces computational costs. Models like GPT-2 and OPT-3 have cleverly utilized ReLU to achieve up to 85% sparsity to combine speed and efficiency in a way that mirrors the activity of the human brain.
 
@@ -51,7 +51,7 @@ More complex, recently-developed activation functions, however, elicit different
 
 The quest to reinstate this sparsity led to initiatives like “[ReLU Strikes Back](https://arxiv.org/abs/2310.04564)”, which aimed to retrofit SwiGLU-equipped models with ReLU. This approach, however, required excessive fine-tuning and consumed 30 billion tokens to match previous performance benchmarks. Such work highlights an open research question: **can we restore sparsity in state-of-the-art language models that use more complex activation functions?**
 
-<img src="https://i.imgur.com/qrnn4Lr.png" alt="Image 3" style="width: 100%; height: auto;">
+<img src="{{ '/imgs/blog/cats/llama2-activation-distributions.webp' | relative_url }}" alt="Histograms of absolute activation values in Llama 2 layers 0, 15, and 31, with each sparsity threshold marked." width="1672" height="476" style="width: 100%; height: auto;">
 
 But what if the key to unlocking this efficiency has been lurking within the models all along? Our observations revealed a curious pattern: activations in Gated-MLP layers consistently cluster "near" zero. This nuanced -- yet significant -- behavior indicates that many weights in these layers have minimal impact on the results and suggests potential approaches.
 
@@ -61,7 +61,7 @@ The SwiGLU activation applies the SiLU activation function to one set of transfo
 
 In our approach, we introduce a novel activation function to replace SiLU designed to reclaim activation sparsity in MLP layers of large language models efficiently. The design of our novel activation function proceeds in two steps: determining values below which activations can be zeroed out and then dynamically zeroing these activations during inference.
 
-<img src="https://i.imgur.com/3JqlrM7.png" alt="Image 4" style="width: 100%; height: auto;">
+<img src="{{ '/imgs/blog/cats/cats-activation-function.webp' | relative_url }}" alt="The SiLU and CATS curves show how CATS sets small activation values to zero." width="4248" height="1744" style="width: 100%; height: auto;">
 
 1. Establishing a Percentile Threshold: The first step of our approach involves determining a specific percentile threshold for each MLP layer. This threshold is critical as it dictates the point below which activations will be considered insignificant and thus set to zero. We establish this threshold by analyzing activation patterns within a small subset of the RefinedWeb Dataset. This analysis is performed offline to ensure that our threshold settings are robust and effective without the need for real-time computation.
 2. **Zeroing Out Small Activations**: Once the thresholds are established, we apply them across the MLP layers during the model's operational phase. Any activation whose absolute value falls below the determined threshold is zeroed out.
@@ -72,13 +72,13 @@ In contrast with prior work, we minimally alter the existing activation function
 
 Previous work has shown that optimizing for FLoPS does not necessarily lead to wall-clock inference time improvements. To harness the sparsity achieved by our CATS method for inference gains, we utilize a custom GPU kernel tailored for Gated-MLP blocks in large language models. In a Gated-MLP block, two weight tensors $W_\text{up}$ and $W_\text{down}$ follow $W_\text{gate}$.
 
-<img src="https://i.imgur.com/iOJP028.png" alt="Image 5" style="width: 100%; height: auto;">
+<img src="{{ '/imgs/blog/cats/gated-mlp.webp' | relative_url }}" alt="Dense and CATS gated MLP computations, with skipped weights and activations shown in gray." width="4264" height="2640" style="width: 100%; height: auto;">
 
 With the CATS activation function, we can think of $W_\text{gate}$ as a "router" and the columns/rows of $W_\text{up}$ and $W_\text{down}$ as "experts". The router $W_\text{gate}$ chooses the most relevant experts based on the input characteristic and skips many of the weights in $W_\text{up}$ and $W_\text{down}$, thereby bypassing unnecessary computations.
 
 This streamlined process is supported by our custom GPU kernel, which efficiently handles the loading and computing of only the essential weights from $W_\text{up}$ and $W_\text{down}$.
 
-<img src="https://i.imgur.com/GpbYhi0.png" alt="Image 6" style="width: 100%; height: auto;">
+<img src="{{ '/imgs/blog/cats/sparse-mlp-kernel.webp' | relative_url }}" alt="Pseudocode for the CATS GPU kernel that masks small gate activations and selects the corresponding up and down weights." width="1264" height="670" style="width: 100%; height: auto;">
 
 The kernel is designed to minimize memory access, which in turn reduces the inference time for the MLP. Since MLP computations are primarily limited by communication costs rather than computation costs, this optimization is crucial. Furthermore, the kernel makes memory use more efficient and accelerates processing by fusing operation. Additionally, we employ a binary mask to manage the activation of experts, streamlining the process by replacing complex indexing mechanisms with a simpler, faster alternative.
 
@@ -86,13 +86,13 @@ The kernel is designed to minimize memory access, which in turn reduces the infe
 
 CATS significantly preserves the zero-shot capabilities of the base model across various benchmarks. Remarkably, it achieves this without any fine-tuning, showing a modest performance reduction of only about 1.5% in 8 evaluations even at 50% sparsity. With minimal, parameter-efficient fine-tuning, CATS delivers performance comparable to the original model at the same sparsity level.
 
-<img src="https://i.imgur.com/Typiqqn.png" alt="Image 7" style="width: 100%; height: auto;">
+<img src="{{ '/imgs/blog/cats/zero-shot-accuracy.webp' | relative_url }}" alt="Average zero-shot accuracy across fine-tuning steps for Mistral-7B and Llama 2-7B at three CATS sparsity levels." width="2492" height="928" style="width: 100%; height: auto;">
 Moreover, directly fine-tuning CATS on a downstream task shows that it nearly retains the performance of the original model.
 
-<img src="https://i.imgur.com/C8ORA5I.png" alt="Image 8" style="width: 100%; height: auto;">
+<img src="{{ '/imgs/blog/cats/downstream-accuracy.webp' | relative_url }}" alt="Accuracy on CoLA, SST-2, and BoolQ for the base model, three CATS sparsity levels, and ReLUfication." width="2100" height="378" style="width: 100%; height: auto;">
 Finally, CATS improves the computational efficiency of an MLP layer by at least 40%, which significantly enhances the overall throughput by 15% during token generation.
 
-<img src="https://i.imgur.com/UI1SzD6.png" alt="Image 9" style="width: 100%; height: auto;">
+<img src="{{ '/imgs/blog/cats/generation-throughput.webp' | relative_url }}" alt="CATS generates more tokens per second than the dense baseline at all four generation lengths for Mistral-7B and Llama 2-7B." width="1238" height="724" style="width: 100%; height: auto;">
 
 ## Conclusions
 
