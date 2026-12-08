@@ -5,6 +5,11 @@
   }
 }
 
+#center.blog-page {
+  flex: 1;
+  min-width: 0;
+}
+
 @include for-md-up {
   #content {
     padding-right: 50px;
