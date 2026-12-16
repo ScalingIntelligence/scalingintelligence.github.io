@@ -50,6 +50,11 @@ miriafeng:
   title: PhD Student
   note: Coadvised with Stephen Boyd
 
+markchen:
+  name: Mark Chen
+  url: https://mychern.github.io/
+  title: PhD Student
+
 seilkang:
   name: Seil Kang
   url: https://seilk.github.io/
@@ -214,6 +219,11 @@ rebeccajoseph:
   name: Rebecca Joseph
   url: https://www.linkedin.com/in/rebecca-jjoseph/
   title: Undergraduate Student
+
+merrittvassallo:
+  name: Merritt Vassallo
+  url: https://www.linkedin.com/in/merrittvassallo/
+  title: Master's Student
 
 je-yong:
   name: Je-Yong Lee
