@@ -7,20 +7,15 @@ authors:
   - key: markchen
     equal: true
     affiliation: Stanford University
-  - name: Merritt Vassallo
-    url: https://www.linkedin.com/in/merrittvassallo/
+  - key: merrittvassallo
     affiliation: Stanford University
-  - name: Christos Kozyrakis
-    url: http://csl.stanford.edu/~christos/
+  - key: christoskozyrakis
     affiliation: Stanford University
-  - name: Thomas Bourgeat
-    url: https://people.epfl.ch/thomas.bourgeat
+  - key: thomasbourgeat
     affiliation: EPFL
-  - name: Alex Aiken
-    url: http://theory.stanford.edu/~aiken/
+  - key: alexaiken
     affiliation: Stanford University
-  - name: Charly Castes
-    url: https://charlycst.github.io/
+  - key: charlycastes
     affiliation: EPFL
   - key: azaliamirhoseini
     affiliation: Stanford University

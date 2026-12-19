@@ -271,6 +271,34 @@ aakankshash:
     title: Adjunct Professor
     not_current: True
 
+christoskozyrakis:
+  name: Christos Kozyrakis
+  url: http://csl.stanford.edu/~christos/
+  title: Professor
+  affiliation: Stanford University
+  not_current: True
+
+thomasbourgeat:
+  name: Thomas Bourgeat
+  url: https://people.epfl.ch/thomas.bourgeat
+  title: Professor
+  affiliation: EPFL
+  not_current: True
+
+alexaiken:
+  name: Alex Aiken
+  url: http://theory.stanford.edu/~aiken/
+  title: Professor
+  affiliation: Stanford University
+  not_current: True
+
+charlycastes:
+  name: Charly Castes
+  url: https://charlycst.github.io/
+  title: PhD Student
+  affiliation: EPFL
+  not_current: True
+
 # Alumni
 
 bradleybrown:
