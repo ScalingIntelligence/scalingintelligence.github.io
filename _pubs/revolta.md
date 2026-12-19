@@ -43,6 +43,9 @@ materials:
   - name: Paper
     url: https://arxiv.org/abs/2612.14258
     type: file-pdf
+  - name: Codebase
+    url: https://github.com/francois141/revolta
+    type: code
 ---
 AI agents have become very effective at generating and optimizing machine learning kernels, enabling the development of highly-specialized kernels at scale across a wide variety of accelerators. Automated kernel verification is the bottleneck of that process, both for quick validation within the agent loop and to enable the safe deployment of optimized kernels. Yet, existing verification tools provide limited support for asynchronous execution, target a single accelerator, and do not support common optimization patterns such as direct bit manipulations and mathematical approximations.
 
