@@ -7,20 +7,15 @@ authors:
   - key: markchen
     equal: true
     affiliation: Stanford University
-  - name: Merritt Vassallo
-    url: https://www.linkedin.com/in/merrittvassallo/
+  - key: merrittvassallo
     affiliation: Stanford University
-  - name: Christos Kozyrakis
-    url: http://csl.stanford.edu/~christos/
+  - key: christoskozyrakis
     affiliation: Stanford University
-  - name: Thomas Bourgeat
-    url: https://people.epfl.ch/thomas.bourgeat
+  - key: thomasbourgeat
     affiliation: EPFL
-  - name: Alex Aiken
-    url: http://theory.stanford.edu/~aiken/
+  - key: alexaiken
     affiliation: Stanford University
-  - name: Charly Castes
-    url: https://charlycst.github.io/
+  - key: charlycastes
     affiliation: EPFL
   - key: azaliamirhoseini
     affiliation: Stanford University
@@ -48,6 +43,9 @@ materials:
   - name: Paper
     url: https://arxiv.org/abs/2612.14258
     type: file-pdf
+  - name: Codebase
+    url: https://github.com/francois141/revolta
+    type: code
 ---
 AI agents have become very effective at generating and optimizing machine learning kernels, enabling the development of highly-specialized kernels at scale across a wide variety of accelerators. Automated kernel verification is the bottleneck of that process, both for quick validation within the agent loop and to enable the safe deployment of optimized kernels. Yet, existing verification tools provide limited support for asynchronous execution, target a single accelerator, and do not support common optimization patterns such as direct bit manipulations and mathematical approximations.
 
